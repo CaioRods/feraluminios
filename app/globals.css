@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
+/* ============================================================
+   FER ALUMÍNIOS — Design tokens
+   Paleta: preto profundo, grafite, prata fosco, branco.
+   Acento: latão quente (uso extremamente contido).
+   ============================================================ */
+
+@theme {
+  --color-ink: #050607;
+  --color-ink-2: #0a0b0d;
+  --color-graphite: #101315;
+  --color-steel: #1a1e21;
+  --color-edge: #23282c;
+  --color-silver: #8b9399;
+  --color-mist: #c2c8cc;
+  --color-chalk: #f3f5f6;
+  --color-brass: #bfa373;
+  --color-brass-dim: #8a7551;
+  --color-azure: #7f96a8;
+
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --spacing-section: clamp(6rem, 12vw, 12rem);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nav-h: 84px;
+  --shell: clamp(1.25rem, 5vw, 6.5rem);
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (max-width: 767px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --nav-h: 68px;
   }
 }
 
+/* ---------- Base ---------- */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--color-ink);
+  scroll-behavior: auto;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-chalk);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-ink);
+}
+
+/* Scrollbar — fino, quase invisível */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #23282c;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #343b40;
+}
+
+/* Foco acessível, discreto */
+:focus-visible {
+  outline: 1px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Lenis ---------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Tipografia utilitária ---------- */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-silver);
+}
+
+.copy {
+  color: #a7aeb3;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* ---------- Superfícies ---------- */
+
+.hairline {
+  border-color: color-mix(in oklab, var(--color-chalk) 9%, transparent);
+}
+
+.glass {
+  background: color-mix(in oklab, #0b0d0f 62%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.surface {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-chalk) 3.5%, transparent) 0%,
+      transparent 42%
+    ),
+    var(--color-graphite);
+}
+
+/* Borda animada de 1px nos cards (hover) */
+.edge-glow {
+  position: relative;
+  isolation: isolate;
+}
+.edge-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--color-brass) 55%, transparent),
+    transparent 38%,
+    transparent 62%,
+    color-mix(in oklab, var(--color-chalk) 22%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-expo);
+  pointer-events: none;
+  z-index: 2;
+}
+.edge-glow:hover::after,
+.edge-glow:focus-within::after {
+  opacity: 1;
+}
+
+/* Grão de filme — dá o acabamento "cinematográfico" */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 3;
+}
+
+/* ---------- Máscaras de revelação ---------- */
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* ---------- Cursor ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-none-desktop,
+  .cursor-none-desktop * {
+    cursor: none !important;
+  }
+
+  /* O cursor de texto continua: escrever sem caret é frustrante. */
+  .cursor-none-desktop input,
+  .cursor-none-desktop textarea {
+    cursor: text !important;
+  }
+  .cursor-none-desktop select,
+  .cursor-none-desktop [type="range"] {
+    cursor: pointer !important;
+  }
+}
+
+/* ---------- Marquee ---------- */
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+/* ---------- Ajustes finos ---------- */
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Sem JavaScript, os títulos divididos precisam aparecer mesmo assim. */
+@media (scripting: none) {
+  [data-split] {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-split] {
+    opacity: 1 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
 }
