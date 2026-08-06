@@ -6,6 +6,24 @@ alumínio sob medida, com fabricação própria e instalação especializada.
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Motion · GSAP ·
 Lenis · SplitType.
 
+## 🚀 Deploy Rápido (Vercel)
+
+**O site está 100% pronto para deploy automático!**
+
+1. Vá para https://vercel.com
+2. Conecte seu GitHub account
+3. Clique em "Add New Project"
+4. Selecione `CaioRods/feraluminios`
+5. Clique em "Deploy"
+
+✅ Seu site estará online em **~2 minutos**
+
+→ Veja instruções detalhadas em [`DEPLOYMENT.md`](./DEPLOYMENT.md)
+
+---
+
+## 🛠️ Desenvolvimento Local
+
 ```bash
 npm run dev     # http://localhost:3000
 npm run build   # build de produção
