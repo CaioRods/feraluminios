@@ -15,11 +15,12 @@ import { EASE } from "@/lib/utils";
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   return (
     <motion.div
-      initial={{ clipPath: "inset(0 0 100% 0)" }}
-      animate={{ clipPath: "inset(0 0 0% 0)" }}
-      exit={{ clipPath: "inset(0 0 100% 0)" }}
-      transition={{ duration: 0.85, ease: EASE }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
       className="fixed inset-0 z-[95] flex flex-col bg-ink lg:hidden"
+      suppressHydrationWarning
     >
       {/* Fundo */}
       <div className="pointer-events-none absolute inset-0">
